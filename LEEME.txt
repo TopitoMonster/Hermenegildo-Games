@@ -1,0 +1,28 @@
+HERMENEGILDO GAMES
+Game by Marc Hermenegildo
+
+SUBIRLO
+1. Entra en https://app.netlify.com/drop con tu cuenta (es gratis) y sube este zip entero.
+   Mejor que Vercel Drop: Vercel crea una dirección nueva en cada subida.
+2. Abre en Safari la dirección que te da.
+3. Compartir > Añadir a pantalla de inicio. Ya es una app con su icono.
+   (En Android: Chrome > menú > Instalar aplicación.)
+4. Ábrela una vez con internet y espera a que arriba ponga "Listo sin internet".
+   Ahor-K Fighters se guarda aparte: ábrelo también una vez con internet.
+
+AÑADIR UN JUEGO
+1. Mete la carpeta del juego aquí, al lado de las otras, con su index.html dentro.
+2. Abre juegos.js y añade una ficha:
+   { carpeta:'mi-juego', nombre:'Mi juego', lema:'Carreras', color:'#22aa66', fondo:'mi-juego/portada.jpg' },
+3. Pon en el juego un botón que lleve a ../ para volver al menú.
+4. En Netlify entra en tu proyecto > Deploys y sube ahí la carpeta o el zip nuevo.
+   Así la dirección es la MISMA, y se conservan la app instalada y las partidas.
+   No cambies el nombre de las carpetas de los juegos.
+
+PARTIDAS GUARDADAS
+Se guardan en cada móvil y en esa dirección. Si cambias de dirección, se empieza de cero.
+Las cuentas online de Ahor-K no dependen de eso.
+
+LICENCIAS
+Ajedrez usa el motor Stockfish (GPL v3): texto en ajedrez/motor/.
+El caso del sabor perdido usa Three.js y otras: texto en sabor-perdido/LICENCIAS.txt.
