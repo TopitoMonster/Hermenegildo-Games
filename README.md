@@ -12,4 +12,4 @@ Todos los juegos de Marc Hermenegildo en una sola web, que se puede instalar en 
 
 `_headers` lo usan Netlify y Cloudflare. `wrangler.jsonc` y `.assetsignore` son la configuración de Cloudflare, que publica la rama `main` sin compilar nada.
 
-`supabase/ajedrez.sql` crea las tablas del modo «Con amigos» del ajedrez. No se publica en la web.
+`ajedrez/config.json` conecta el modo «Con amigos» del ajedrez con su proyecto de Supabase. Solo lleva la clave pública (publishable). No lo borres al actualizar el juego.
