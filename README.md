@@ -2,12 +2,14 @@
 
 Todos los juegos de Marc Hermenegildo en una sola web, que se puede instalar en el móvil y jugar sin internet.
 
-**Jugar:** https://topitomonster.github.io/Hermenegildo-Games/
+**Jugar:** https://hermenegildo-games.marcfuentessanchis.workers.dev/
 
 ## Actualizar un juego
 
 1. Sustituye los archivos dentro de la carpeta del juego, sin cambiar el nombre de la carpeta.
 2. En `sw.js`, cambia el valor `"v"` de ese juego y, si hay archivos nuevos o borrados, su lista `"f"`. Sin eso, los móviles siguen con la versión guardada. Ahor-K Fighters no está en esa lista: usa su propio `ahork/sw.js` y el número `GAME_VER` de su `index.html`. Sus dibujos van en `ahork/sprites/<luchador>.json` (un paquete por luchador) y la lista de archivos que se guardan sin internet está al final de ese `index.html`.
-3. Al llegar a la rama `main`, GitHub Pages publica los cambios.
+3. Al llegar a la rama `main`, Cloudflare publica los cambios.
 
-`.nojekyll` hace que GitHub Pages sirva los archivos tal cual. `_headers` lo usan Netlify y Cloudflare. `wrangler.jsonc` y `.assetsignore` son la configuración de Cloudflare, que publica la rama `main` sin compilar nada.
+`_headers` lo usan Netlify y Cloudflare. `wrangler.jsonc` y `.assetsignore` son la configuración de Cloudflare, que publica la rama `main` sin compilar nada.
+
+`ajedrez/config.json` conecta el modo «Con amigos» del ajedrez con su proyecto de Supabase. Solo lleva la clave pública (publishable). No lo borres al actualizar el juego.
