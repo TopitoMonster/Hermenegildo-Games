@@ -1,2 +1,13 @@
-# Hermenegildo-Games
-eso
+# Hermenegildo Games
+
+Todos los juegos de Marc Hermenegildo en una sola web, que se puede instalar en el móvil y jugar sin internet.
+
+**Jugar:** https://topitomonster.github.io/Hermenegildo-Games/
+
+## Actualizar un juego
+
+1. Sustituye los archivos dentro de la carpeta del juego, sin cambiar el nombre de la carpeta.
+2. En `sw.js`, cambia el valor `"v"` de ese juego y, si hay archivos nuevos o borrados, su lista `"f"`. Sin eso, los móviles siguen con la versión guardada. Ahor-K Fighters no está en esa lista: usa su propio `ahork/sw.js` y el número `GAME_VER` de su `index.html`.
+3. Al llegar a la rama `main`, GitHub Pages publica los cambios.
+
+`.nojekyll` hace que GitHub Pages sirva los archivos tal cual. `_headers` solo lo usa Netlify.

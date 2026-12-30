@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Ahor-K 3D · banco de pruebas</title>
+<style>html,body{margin:0;height:100%;background:#070608;overflow:hidden}#app3d{position:fixed;inset:0}</style>
+</head><body>
+<div id="app3d"></div>
+<script type="module">
+// Banco de pruebas del 3D SIN el juego 2D: sirve para crear/ajustar luchadores, golpes y escenarios rápido.
+// Abre /ak3d/dev/ en el navegador (o ?debug para ver FPS). Las plantillas PROTO aparecen aquí.
+import * as AK3D from '../main.js';
+const host = {
+  gameVer: 'dev',
+  sfx: (n) => { if (location.search.includes('sfx')) console.log('sfx', n); },
+  vibrate: ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) { } },
+  toast: m => console.log('toast', m),
+  exit: () => { document.body.insertAdjacentHTML('beforeend', '<p style="color:#fff;font:20px sans-serif;text-align:center;margin-top:40vh">Saliste del 3D. <a href="" style="color:#ffd23a">Volver</a></p>'); },
+};
+AK3D.boot(document.getElementById('app3d'), host, { dev: true });
+window.AK3D = AK3D;
+</script>
+</body></html>
