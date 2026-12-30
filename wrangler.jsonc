@@ -1,0 +1,6 @@
+{
+  // Web de archivos estáticos en Cloudflare: sin código de servidor ni compilación.
+  "name": "hermenegildo-games",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
