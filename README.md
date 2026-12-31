@@ -7,7 +7,7 @@ Todos los juegos de Marc Hermenegildo en una sola web, que se puede instalar en 
 ## Actualizar un juego
 
 1. Sustituye los archivos dentro de la carpeta del juego, sin cambiar el nombre de la carpeta.
-2. En `sw.js`, cambia el valor `"v"` de ese juego y, si hay archivos nuevos o borrados, su lista `"f"`. Sin eso, los móviles siguen con la versión guardada. Ahor-K Fighters no está en esa lista: usa su propio `ahork/sw.js` y el número `GAME_VER` de su `index.html`. Sus dibujos van en `ahork/sprites/<luchador>.json` (un paquete por luchador) y la lista de archivos que se guardan sin internet está al final de ese `index.html`.
+2. En `sw.js`, cambia el valor `"v"` de ese juego y, si hay archivos nuevos o borrados, su lista `"f"`. Sin eso, los móviles siguen con la versión guardada. Ahor-K Fighters no está en esa lista: usa su propio `ahork/sw.js` y el número `GAME_VER` de su `index.html`. Sus dibujos van en `ahork/sprites/<luchador>.<huella>.json`; copia todos los del juego nuevo y borra los viejos, porque la huella cambia y `index.html` pide cada uno por su nombre. Al final de ese `index.html` está la lista de los demás archivos que se guardan sin internet.
 3. En el `index.html` del juego, justo después de la etiqueta `viewport`, tiene que seguir esta línea: `<script async src="../sin-zoom.js"></script>`. Evita que la pantalla se amplíe al tocar dos veces. Las versiones que salen de los artifacts no la llevan. Ahor-K Fighters no la necesita: tiene su propio arreglo. Si cambias `sin-zoom.js`, cambia también el `"v"` de `MENU` en `sw.js`.
 4. Al llegar a la rama `main`, Cloudflare publica los cambios.
 

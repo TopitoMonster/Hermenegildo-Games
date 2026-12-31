@@ -67,6 +67,19 @@ self.addEventListener('fetch', e => {
       })());
       return;
     }
+    // paquetes de dibujos: llevan huella en el nombre, así que valen entre versiones (solo se baja lo que cambia)
+    const pk = /\/sprites\/(\w+)\.[0-9a-f]{8}\.(pak|json)$/.exec(url.pathname);
+    if (pk) {
+      e.respondWith(caches.open('akpak').then(c => c.match(url.pathname).then(r => r || fetch(req).then(res => {
+        if (res && res.ok && res.type === 'basic') {
+          const cp = res.clone();
+          e.waitUntil(c.keys().then(ks => Promise.all(ks.filter(k => new URL(k.url).pathname.split('/').pop().split('.')[0] === pk[1]).map(k => c.delete(k))))
+            .then(() => c.put(url.pathname, cp)).catch(() => { }));
+        }
+        return res;
+      }))));
+      return;
+    }
     // archivos estáticos: de la caché de ESTA versión; si no están, red (y se guardan en esta versión)
     e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }))
       .then(r => r || fetch(req).then(res => keep(req, res))));
