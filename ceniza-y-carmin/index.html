@@ -3043,5 +3043,39 @@ document.addEventListener('visibilitychange',()=>{ if(Snd.ctx) document.hidden?S
 layout(); requestAnimationFrame(rainFrame); cargaCalle();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(title);
 </script>
+<!-- web: texto rápido al repetir, primeros pasos y final en horizontal. Conservar al pasar versiones. -->
+<style>
+#rapido,#guia{display:none}
+#app:is([data-rep],[data-nuevo]) #pag{padding-bottom:calc(var(--m) + 52px + env(safe-area-inset-bottom))}
+#rapido{position:absolute;z-index:41;right:calc(var(--m) + 8px + env(safe-area-inset-right));bottom:calc(var(--m) + 4px + env(safe-area-inset-bottom));background:var(--k);color:var(--w);border:3px solid var(--w);padding:9px 14px 6px;min-height:44px}
+#rapido[aria-pressed="true"]{background:var(--a);color:var(--k);border-color:var(--k)}
+#app[data-rep]:has(#modal[hidden]):has(#pag:not([hidden]),#deck:not([hidden]) #box:not([hidden])) #rapido{display:block}
+#app[data-nuevo] #pag::after{content:"Toca para seguir";position:absolute;right:var(--m);bottom:calc(10px + env(safe-area-inset-bottom));background:var(--k);color:var(--w);border:3px solid var(--w);padding:8px 14px 5px}
+#app[data-tel]:not(.portada) #guia{display:block;position:absolute;z-index:9;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;background:var(--a);color:var(--k);border:4px solid var(--k);padding:10px 16px 7px;font-size:18px;line-height:1.3;pointer-events:none}
+#app[data-tel] .spot[aria-label="Cabina"] img{animation:suena .9s steps(2) infinite}
+@keyframes suena{50%{filter:drop-shadow(5px 0 0 var(--a)) drop-shadow(-5px 0 0 var(--a)) drop-shadow(0 -5px 0 var(--a))}}
+/* en horizontal los botones del final van antes que lo demás: se ven sin deslizar */
+@media(orientation:landscape) and (max-height:480px){
+.final #cover{padding-block:16px}.final #cover h1.fin{font-size:34px}.final #cover p{margin:6px 0 8px;padding-top:6px;font-size:15px;line-height:1.3}
+.final #cover ul{font-size:14px;margin:0 0 10px;order:2}.final #cover>.fila{order:1;gap:8px;margin-bottom:10px}.final #cover>.fila .btn{min-height:40px;padding:7px 12px 4px}
+.final #cover .juicio{order:3}.final #cover p.autor{order:4}}
+</style>
+<script>
+{ const app=$('#app');
+  const r=document.createElement('button'); r.id='rapido'; r.textContent='Rápido »'; app.append(r);
+  const pon=v=>{ rapido=v; r.setAttribute('aria-pressed',v); }; let rapido=false; pon(false);
+  r.onclick=()=>pon(!rapido);
+  /* pasa solo texto y viñetas; las decisiones y las pruebas siguen esperando */
+  setInterval(()=>{ if(!rapido||closeM||document.hidden) return; if(!$('#cartel').hidden) $('#cartel').click(); else if(pagN) pagN(); else if(adv) adv(); },350);
+  addEventListener('click',e=>{ const b=e.target.closest('#new,#cont'); if(!b) return;
+    const nueva=b.id==='new', visto=store.get('cyc3_fin')||(nueva&&(store.get('cyc3_visto')||store.get('cyc3_save')));
+    pon(false); app.toggleAttribute('data-rep',!!visto); app.toggleAttribute('data-nuevo',nueva&&!visto); if(nueva) store.set('cyc3_visto',1); },true);
+  { const e0=ending; ending=k=>{ pon(false); return e0(k); }; }
+  /* los primeros pasos: se dice qué tocar y, en vertical, se enfoca la cabina */
+  const g=document.createElement('div'); g.id='guia'; g.textContent='El teléfono está sonando. Toca la cabina.'; $('#panel').append(g);
+  { const i0=idle; idle=async()=>{ await i0(); const falta=!!S&&!busy&&!over&&N()===1&&S.loc==='callejon'&&!S.done.tel; app.toggleAttribute('data-tel',falta); if(falta&&innerHeight>innerWidth){ focusX=560; layout(); } }; }
+  { const a0=act; act=fn=>{ if(!busy) app.removeAttribute('data-tel'); return a0(fn); }; }
+}
+</script>
 </body>
 </html>
