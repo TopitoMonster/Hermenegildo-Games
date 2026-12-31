@@ -13,4 +13,6 @@ Todos los juegos de Marc Hermenegildo en una sola web, que se puede instalar en 
 
 `_headers` lo usan Netlify y Cloudflare. `wrangler.jsonc` y `.assetsignore` son la configuración de Cloudflare, que publica la rama `main` sin compilar nada.
 
+`googlee3634b8bf0d4eaec.html` y `_redirects` mantienen la verificación de Google Search Console: no los borres. `sitemap.xml` es la lista de páginas para Google; si añades un juego, añádelo ahí (el escalador no está porque su `index.html` pide no salir en Google).
+
 `ajedrez/config.json` conecta el modo «Con amigos» del ajedrez con su proyecto de Supabase. Solo lleva la clave pública (publishable). No lo borres al actualizar el juego.
