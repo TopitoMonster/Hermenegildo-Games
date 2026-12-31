@@ -11,6 +11,3 @@
   Cache-Control: no-cache
 /ahork/*
   Cache-Control: no-cache
-/ahork/sprites/*
-  ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
