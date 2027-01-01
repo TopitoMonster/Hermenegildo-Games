@@ -4,6 +4,10 @@ Todos los juegos de Marc Hermenegildo en una sola web, que se puede instalar en 
 
 **Jugar:** https://hermenegildo-games.marcfuentessanchis.workers.dev/
 
+## Añadir un juego
+
+Carpeta propia, ficha en `juegos.js`, archivos en `sw.js`, página en `sitemap.xml` y **cambiar el icono**: la M lleva un trozo de dibujo de cada juego (`menu/m.webp` y los cuatro `menu/icono-*.png`). Después, cambiar el `"v"` de `MENU` en `sw.js`.
+
 ## Actualizar un juego
 
 1. Sustituye los archivos dentro de la carpeta del juego, sin cambiar el nombre de la carpeta.
