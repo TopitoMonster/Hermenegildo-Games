@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><script async src="../sin-zoom.js"></script>
+    <title>Salitre</title>
+    <meta name="description" content="Carreras con drift, ítems y 7 rivales: 8 coches y 5 circuitos en los dos sentidos, de la nieve a las calles de Mónaco, con lluvia o despejado. Game by Marc Hermenegildo." />
+    <meta name="theme-color" content="#0d1322" />
+    <link rel="icon" href="./icono-192.png" />
+    <link rel="apple-touch-icon" href="./icono-apple.png" />
+    <script type="module" crossorigin src="./assets/index-CbjVY9Jx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Br-pKXRU.js">
+    <link rel="modulepreload" crossorigin href="./assets/coche-DiQLm2EU.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C27KJMj1.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view" aria-label="Circuito de costa en 3D"></canvas>
+      <section id="intro">
+        <h1 aria-label="Salitre">
+          <span id="logo">Salitre</span>
+          <svg viewBox="0 0 392 26" aria-hidden="true"><path d="M-196 15q24.500-20 49 0t49 0 49 0 49 0 49 0 49 0 49 0 49 0 49 0 49 0 49 0 49 0" /></svg>
+        </h1>
+        <p class="tagline">Carreras de costa a todo gas</p>
+        <button type="button" id="go" disabled>Preparando…</button>
+        <p id="status" role="status">Levantando el pueblo…</p>
+        <details>
+          <summary>Cómo se juega</summary>
+          <dl class="only-keys keys-list">
+            <dt>W A S D / flechas</dt>
+            <dd>conducir</dd>
+            <dt>Espacio / Shift</dt>
+            <dd>derrapar; suelta para el turbo. En el aire, pirueta</dd>
+            <dt>E / Intro</dt>
+            <dd>usar el ítem</dd>
+            <dt>C, M, N</dt>
+            <dd>cámara, efectos, música</dd>
+            <dt>Esc, R</dt>
+            <dd>pausa, reiniciar</dd>
+            <dt>T, P</dt>
+            <dd>ajustes, rendimiento</dd>
+          </dl>
+          <div class="only-touch">
+            <p>Desliza el pulgar izquierdo para girar: más lejos, más giro. Con el derecho, <b>Drift</b> mientras giras carga el turbo; en recta, frena; en el aire, pirueta.</p>
+          </div>
+          <p class="tip"><b>Salida turbo:</b> <span class="only-keys">pisa gas</span><span class="only-touch">toca Drift</span> cuando el <b>1</b> vaya por la mitad, y mantén.</p>
+          <p class="tip"><b>Rebufo:</b> pégate un segundo a la zaga de otro coche y saldrás disparado.</p>
+          <p class="tip"><b>Poderes:</b> el escudo para un golpe y te impulsa; el aceite también derriba drones.</p>
+          <p class="tip credit">Coches adaptados de «Car Concept», de Darmstadt Graphics Group y Unity Fan, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+        </details>
+        <div class="only-touch">
+          <label><input type="checkbox" id="auto-gas" checked /> Acelerar solo</label>
+          <p class="turn">Gira el móvil: en horizontal se ve mejor.</p>
+        </div>
+        <p class="by">Game by Marc Hermenegildo</p>
+        <a href="../" style="position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#0d1322cc;color:#fff;font-weight:700;text-decoration:none">‹ Juegos</a>
+      </section>
+    </div>
+  </body>
+</html>
