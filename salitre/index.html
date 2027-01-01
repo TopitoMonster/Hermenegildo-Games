@@ -8,10 +8,10 @@
     <meta name="theme-color" content="#0d1322" />
     <link rel="icon" href="./icono-192.png" />
     <link rel="apple-touch-icon" href="./icono-apple.png" />
-    <script type="module" crossorigin src="./assets/index-CbjVY9Jx.js"></script>
+    <script type="module" crossorigin src="./assets/index-CLa7z7BJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-Br-pKXRU.js">
     <link rel="modulepreload" crossorigin href="./assets/coche-DiQLm2EU.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C27KJMj1.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-UU_FjKYP.css">
   </head>
   <body>
     <div id="app">
@@ -41,7 +41,7 @@
             <dd>ajustes, rendimiento</dd>
           </dl>
           <div class="only-touch">
-            <p>Desliza el pulgar izquierdo para girar: más lejos, más giro. Con el derecho, <b>Drift</b> mientras giras carga el turbo; en recta, frena; en el aire, pirueta.</p>
+            <p>Apoya el pulgar izquierdo donde quieras y deslízalo para girar. Mantén <b>Drift</b> mientras giras para cargar el turbo y suelta; en el aire, pirueta. Sin soltarlo, arrastra hasta el poder para usarlo.</p>
           </div>
           <p class="tip"><b>Salida turbo:</b> <span class="only-keys">pisa gas</span><span class="only-touch">toca Drift</span> cuando el <b>1</b> vaya por la mitad, y mantén.</p>
           <p class="tip"><b>Rebufo:</b> pégate un segundo a la zaga de otro coche y saldrás disparado.</p>
@@ -49,7 +49,11 @@
           <p class="tip credit">Coches adaptados de «Car Concept», de Darmstadt Graphics Group y Unity Fan, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
         </details>
         <div class="only-touch">
-          <label><input type="checkbox" id="auto-gas" checked /> Acelerar solo</label>
+          <div class="options">
+            <label><input type="checkbox" data-touch="autoGas" checked /> Acelerar solo</label>
+            <label><input type="checkbox" data-touch="assist" checked /> Ayuda para girar</label>
+            <label><input type="checkbox" data-touch="arrows" /> Girar con flechas</label>
+          </div>
           <p class="turn">Gira el móvil: en horizontal se ve mejor.</p>
         </div>
         <p class="by">Game by Marc Hermenegildo</p>
