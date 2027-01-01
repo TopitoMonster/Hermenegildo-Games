@@ -68,6 +68,8 @@ main.sale .j:not(.va){opacity:.18}
  .g canvas{left:50%!important;height:var(--altoh,88%);translate:-50% 0;bottom:var(--sube,0)}
  .j .g::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 52%,#120c10d8 90%)}
 }
+/* ordenador: todos los juegos a la vista */
+@media(min-aspect-ratio:1/1) and (min-width:900px) and (min-height:500px){.j{flex:1 1 calc(100%/var(--todos));min-width:130px}}
 @media(max-width:350px){.t span{font-size:14px}#red{font-size:13px}header{gap:8px;padding:0 12px}}
 @media(min-width:900px) and (min-height:600px){header{height:72px}h1{font-size:34px}header img{width:44px;height:44px}.t span{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -79,7 +81,9 @@ main.sale .j:not(.va){opacity:.18}
 <script>
 const $=q=>document.querySelector(q),L=$('#lista'),n=JUEGOS.length;
 // caben 5 a la vez; si hay más, se deja asomar el siguiente para que se vea que la lista sigue
-L.style.setProperty('--caben',n>5?5.35:n);
+L.style.setProperty('--caben',n>5?5.35:n);L.style.setProperty('--todos',n);
+// en el ordenador, la rueda del ratón también mueve las columnas
+L.addEventListener('wheel',e=>{if(L.scrollWidth>L.clientWidth&&!e.deltaX&&!e.ctrlKey)L.scrollLeft+=e.deltaY},{passive:true});
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // combate en miniatura: dos luchadores al azar en cada visita, y cambian cada pocos golpes
 function duelo(c,o){
