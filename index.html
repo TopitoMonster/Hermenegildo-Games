@@ -58,6 +58,8 @@ main.sale .j:not(.va){opacity:.18}
  .f,.g{inset:0 calc(4px - var(--s)) 0 0}
  .j:last-child .f,.j:last-child .g{inset:0}.f,.j:first-child .f{clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);} .v{background-position:var(--posh,center);background-size:var(--tamh,cover)}
  .j:first-child .f{clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+ /* ficha con dibujo aparte para las columnas (estilo.alta en juegos.js) */
+ .j[style*="--alta"] .v{background-image:var(--alta)!important}
  .j:last-child .f,.j:last-child .g{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}.j .g{clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
  .g img{left:50%!important;right:auto!important;height:var(--altoh,88%);translate:var(--x,-50%) 0;bottom:var(--sube,0)}
  .f::after{background:linear-gradient(#0000 45%,#120c10d0 92%)}.t img{background:var(--placa,none);padding:var(--relleno,0)}
